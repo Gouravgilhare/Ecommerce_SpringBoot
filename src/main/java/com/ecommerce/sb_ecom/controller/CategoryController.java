@@ -12,22 +12,22 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
-
 @RestController
+@RequestMapping("/api")
 public class CategoryController {
 
     @Autowired
     private CategoryService categoryService ;
 
-    @RequestMapping(value="/api/public/categories", method = RequestMethod.GET)
-    public List<Category> getAllCategories(){
-        return categoryService.getAllCategories();
+    @RequestMapping(value=" /public/categories", method = RequestMethod.GET)
+    public ResponseEntity<List<Category>> getAllCategories(){
+        return ResponseEntity.ok(categoryService.getAllCategories());
     }
 
-    @PostMapping("/api/public/categories")
-    public String createCategory(@RequestBody Category category){
+    @PostMapping(" /public/categories")
+    public ResponseEntity<String> createCategory(@RequestBody Category category){
         categoryService.createCategory(category);
-        return "Successfully add";
+        return ResponseEntity.ok("Successfully add");
     }
 
     @DeleteMapping("api/admin/categories/{categoryId}")
@@ -41,6 +41,12 @@ public class CategoryController {
             return new ResponseEntity<>(e.getReason(), e.getStatusCode());
         }
 
+    }
+
+    @PutMapping(" /public/categories/{categoryId}")
+    public ResponseEntity<String> updateCategory(@RequestBody Category category, @PathVariable Long categoryId){
+        categoryService.updateCategory(category,categoryId);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully updated "+categoryId);
     }
 
 }

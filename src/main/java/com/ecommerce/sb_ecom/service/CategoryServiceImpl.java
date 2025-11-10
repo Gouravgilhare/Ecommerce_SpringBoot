@@ -3,12 +3,15 @@ package com.ecommerce.sb_ecom.service;
 import com.ecommerce.sb_ecom.models.Category;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.lang.Object;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class CategoryServiceImpl implements  CategoryService{
@@ -43,6 +46,21 @@ public class CategoryServiceImpl implements  CategoryService{
 
 
         }
+
+    @Override
+    public void updateCategory(Category category, Long categoryId) {
+        Optional<Category> optional= categories.stream()
+                .filter(c-> Objects.equals(c.getCategoryId(), categoryId))
+                .findFirst();
+
+        if(optional.isPresent()){
+            Category existing = optional.get();
+            existing.setCategoryName(category.getCategoryName());
+        }else{
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not Found");
+        }
+
+    }
 
 
 }
